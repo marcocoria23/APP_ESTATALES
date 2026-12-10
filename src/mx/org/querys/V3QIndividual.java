@@ -73,6 +73,32 @@ private static final Logger LOG = Logger.getLogger(V3QIndividual.class.getName()
         return Array;
     }
      
+      public ArrayList<String[]> FASE_SOLI_NI(Connection con) {
+        Array = new ArrayList<>();
+        sql =
+            "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, DECODE(ESTATUS_DEMANDA, 1 , 'Admitida') AS ESTATUS_DEMANDA,  DECODE(ESTATUS_EXPEDIENTE, 1, 'Solucionado' ) AS ESTATUS_EXPEDIENTE, NVL(DECODE(FASE_SOLI_EXPEDIENTE, 99, 'No identificado'),'Null') as FASE_SOLI_EXPEDIENTE, COMENTARIOS\n" +
+"FROM V3_TR_INDIVIDUALJL\n" +
+"WHERE (FASE_SOLI_EXPEDIENTE = 99\n" +
+"       OR FASE_SOLI_EXPEDIENTE IS NULL) AND ESTATUS_DEMANDA=1 AND ESTATUS_EXPEDIENTE=1\n";
+        try (
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("FECHA_APERTURA_EXPEDIENTE"),
+                    rs.getString("COMENTARIOS")
+                });
+            }
+
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en Año_JudicialCampeche", ex);
+        }
+
+        return Array;
+    }
+     
      
      public ArrayList<String[]> FECHA_ACTO_PROCESAL_NI(Connection con) {
         Array = new ArrayList<>();
@@ -80,6 +106,35 @@ private static final Logger LOG = Logger.getLogger(V3QIndividual.class.getName()
             "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, FECHA_ACTO_PROCESAL,COMENTARIOS\n" +
 "FROM V3_TR_INDIVIDUALJL\n" +
 "WHERE FECHA_ACTO_PROCESAL='1899-09-09'";
+        try (
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("FECHA_ACTO_PROCESAL"),
+                    rs.getString("COMENTARIOS")
+                });
+            }
+
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en Año_JudicialCampeche", ex);
+        }
+
+        return Array;
+    }
+     
+      public ArrayList<String[]> Fecha_Audiencia_Preliminar(Connection con) {
+        Array = new ArrayList<>();
+        sql =
+            "SELECT SUBSTR(CLAVE_ORGANO,0,2) AS ENTIDAD, CLAVE_ORGANO,EXPEDIENTE_CLAVE, AUDIENCIA_PRELIM, AUDIENCIA_JUICIO, FECHA_AUDIENCIA_PRELIM, FECHA_AUDIENCIA_JUICIO, COMENTARIOS\n"
+                + "FROM V3_TR_INDIVIDUALJL\n"
+                + "WHERE AUDIENCIA_PRELIM = 1 \n"
+                + "    AND AUDIENCIA_JUICIO = 1\n"
+                + "    AND FECHA_AUDIENCIA_PRELIM > FECHA_AUDIENCIA_JUICIO\n"
+                + "    AND FECHA_AUDIENCIA_PRELIM <> TO_DATE('09/09/1899','DD/MM/YYYY')\n"
+                + "    AND FECHA_AUDIENCIA_JUICIO <> TO_DATE('09/09/1899','DD/MM/YYYY')\n";
         try (
              PreparedStatement ps = con.prepareStatement(sql);
              ResultSet rs = ps.executeQuery()) {
@@ -361,7 +416,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -396,7 +451,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_ADMI_DEMANDA"),
@@ -432,7 +487,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -468,7 +523,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -503,7 +558,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -538,7 +593,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -573,7 +628,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -608,7 +663,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -643,7 +698,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -678,7 +733,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -713,7 +768,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -754,7 +809,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),
@@ -793,7 +848,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),
@@ -832,7 +887,7 @@ public ArrayList<String[]> FECHA_APERTURA_EXPEDIENTE_FUT(Connection con) {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),

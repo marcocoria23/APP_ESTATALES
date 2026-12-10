@@ -71,6 +71,32 @@ public class V3QOrdinario {
     }
      
      
+     public ArrayList<String[]> FASE_SOLI_NI(Connection con) {
+        Array = new ArrayList<>();
+        sql =
+         "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, DECODE(ESTATUS_DEMANDA, 1 , 'Admitida') AS ESTATUS_DEMANDA,  DECODE(ESTATUS_EXPEDIENTE, 1, 'Solucionado' ) AS ESTATUS_EXPEDIENTE, NVL(DECODE(FASE_SOLI_EXPEDIENTE, 99, 'No identificado'),'Null') as FASE_SOLI_EXPEDIENTE, COMENTARIOS\n" +
+"FROM V3_TR_ORDINARIOJL\n" +
+"WHERE (FASE_SOLI_EXPEDIENTE = 99\n" +
+"       OR FASE_SOLI_EXPEDIENTE IS NULL) AND ESTATUS_DEMANDA=1 AND ESTATUS_EXPEDIENTE=1";
+        try (
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("FECHA_APERTURA_EXPEDIENTE"),
+                    rs.getString("COMENTARIOS")
+                });
+            }
+
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en Año_JudicialCampeche", ex);
+        }
+
+        return Array;
+    }
+     
      public ArrayList<String[]> FECHA_ACTO_PROCESAL_NI(Connection con) {
         Array = new ArrayList<>();
         sql =
@@ -343,7 +369,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -379,7 +404,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_ADMI_DEMANDA"),
@@ -413,7 +437,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -448,7 +471,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -483,7 +505,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -518,7 +539,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -553,7 +573,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -588,7 +607,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -623,7 +641,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -664,7 +681,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),
@@ -703,7 +719,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),
@@ -742,7 +757,6 @@ public class V3QOrdinario {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),
@@ -792,6 +806,30 @@ public class V3QOrdinario {
         }
         return Array;
     }
+    
+     public ArrayList<String[]> Fase_Sol_Escrita2(Connection con) {
+        Array = new ArrayList<>();
+        sql = "SELECT CLAVE_ORGANO,EXPEDIENTE_CLAVE,FASE_SOLI_EXPEDIENTE,COMENTARIOS FROM V3_TR_ORDINARIOJL\n" +
+"WHERE ESTATUS_EXPEDIENTE=1\n" +
+"AND FASE_SOLI_EXPEDIENTE=9\n" +
+"AND (\n" +
+" AUDIENCIA_PRELIM NOT IN (2,9) OR\n" +
+"AUDIENCIA_JUICIO NOT IN (2,9))";
+
+        try (
+                PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("FASE_SOLI_EXPEDIENTE")
+                });
+            }
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en FASE_SOLI_EXPEDIENTE", ex);
+        }
+        return Array;
+    }
 
     public ArrayList<String[]> Fase_Sol_Preliminar(Connection con) {
         Array = new ArrayList<>();
@@ -811,6 +849,30 @@ public class V3QOrdinario {
                 + "    AND AUDIENCIA_JUICIO = 2\n"
                 + "    AND ESTATUS_EXPEDIENTE = 1\n"
                 + "AND FASE_SOLI_EXPEDIENTE NOT IN (1,99)";
+
+        try (
+                PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("FASE_SOLI_EXPEDIENTE")
+                });
+            }
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en FASE_SOLI_EXPEDIENTE", ex);
+        }
+        return Array;
+    }
+    
+     public ArrayList<String[]> Fase_Sol_Preliminar2(Connection con) {
+        Array = new ArrayList<>();
+        sql = "SELECT CLAVE_ORGANO,EXPEDIENTE_CLAVE,FASE_SOLI_EXPEDIENTE,COMENTARIOS FROM V3_TR_ORDINARIOJL\n" +
+"WHERE ESTATUS_EXPEDIENTE=1\n" +
+"AND FASE_SOLI_EXPEDIENTE=1\n" +
+"AND (\n" +
+" AUDIENCIA_PRELIM NOT IN (1,9) OR\n" +
+"AUDIENCIA_JUICIO NOT IN (2,9))";
 
         try (
                 PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
@@ -897,6 +959,30 @@ public class V3QOrdinario {
                 + "    AND AUDIENCIA_JUICIO = 1\n"
                 + "    AND ESTATUS_EXPEDIENTE = 1 \n"
                 + "    AND FASE_SOLI_EXPEDIENTE NOT IN (2,99)";
+
+        try (
+                PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("FASE_SOLI_EXPEDIENTE")
+                });
+            }
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en FASE_SOLI_EXPEDIENTE", ex);
+        }
+        return Array;
+    }
+    
+      public ArrayList<String[]> Fase_Sol_Audi_Juicio2(Connection con) {
+        Array = new ArrayList<>();
+        sql = "SELECT CLAVE_ORGANO,EXPEDIENTE_CLAVE,FASE_SOLI_EXPEDIENTE,COMENTARIOS FROM V3_TR_ORDINARIOJL\n" +
+"WHERE ESTATUS_EXPEDIENTE=1\n" +
+"AND FASE_SOLI_EXPEDIENTE=2\n" +
+"AND (\n" +
+" AUDIENCIA_PRELIM NOT IN (1,9) OR\n" +
+"AUDIENCIA_JUICIO NOT IN (1,9))";
 
         try (
                 PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {

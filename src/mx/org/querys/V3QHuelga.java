@@ -97,6 +97,67 @@ public class V3QHuelga {
 
         return Array;
     }
+     
+       public ArrayList<String[]> FASE_SOLI_NI(Connection con) {
+         ArrayList<String[]> Array = new ArrayList<>();
+        String sql =
+            "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE,  DECODE(ESTATUS_EXPEDIENTE, 1, 'Solucionado' ) AS ESTATUS_EXPEDIENTE, NVL(DECODE(FASE_SOLI_EXPEDIENTE, 99, 'No identificado'),'Null') as FASE_SOLI_EXPEDIENTE, COMENTARIOS\n" +
+"FROM V3_TR_HUELGAJL\n" +
+"WHERE (FASE_SOLI_EXPEDIENTE = 99\n" +
+"       OR FASE_SOLI_EXPEDIENTE IS NULL) AND ESTATUS_EXPEDIENTE=1";
+        try (
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("COMENTARIOS")
+                });
+            }
+
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en Año_JudicialCampeche", ex);
+        }
+
+        return Array;
+    }
+       
+       
+         public ArrayList<String[]> HuelgaFechaEstallamientoNullNI(Connection con) {
+         ArrayList<String[]> Array = new ArrayList<>();
+        String sql =
+        "SELECT \n" +
+        "CLAVE_ORGANO, \n" +
+        "EXPEDIENTE_CLAVE, \n" +
+        "DECODE(ESTATUS_EXPEDIENTE,1,'Solucionado') ESTATUS_EXPEDIENTE, \n" +
+        "DECODE(FASE_SOLI_EXPEDIENTE,7,'Huelga') FASE_SOLI_EXPEDIENTE, \n" +
+        "DECODE(ESTALLAMIENTO_HUELGA,'1','SI','2','NO') ESTALLAMIENTO_HUELGA, \n" +
+        "TO_CHAR(FECHA_ESTALLAM_HUELGA,'DD/MM/YYYY') FECHA_ESTALLAM_HUELGA, \n" +
+        "COMENTARIOS \n" +
+        "FROM V3_TR_HUELGAJL \n" +
+        "WHERE (FECHA_ESTALLAM_HUELGA IS NULL \n" +
+        "OR CAST(FECHA_ESTALLAM_HUELGA AS DATE) = DATE '1899-09-09') \n" +
+        "AND FASE_SOLI_EXPEDIENTE = 7 \n" +
+        "AND ESTATUS_EXPEDIENTE = 1";
+
+        try (
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("COMENTARIOS")
+                });
+            }
+
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en Año_JudicialCampeche", ex);
+        }
+
+        return Array;
+    }
     
     // ----------------------------------------------------------
     // 1) Año_JudicialCampeche  (SIN filtros)
@@ -586,7 +647,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -621,7 +682,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -653,7 +714,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -685,7 +746,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -717,7 +778,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -749,7 +810,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -781,7 +842,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -813,7 +874,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -856,7 +917,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),
@@ -897,7 +958,7 @@ public class V3QHuelga {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),

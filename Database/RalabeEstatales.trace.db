@@ -1,0 +1,147 @@
+2026-12-08 15:28:50.591893-06:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "PERIODO" no encontrada
+Column "PERIODO" not found; SQL statement:
+SELECT SUBSTR(CLAVE_ORGANO,0,2) AS ENTIDAD, CLAVE_ORGANO,EXPEDIENTE_CLAVE,PERIODO, AUDIENCIA_PRELIM, AUDIENCIA_JUICIO, FECHA_AUDIENCIA_PRELIM, FECHA_AUDIENCIA_JUICIO, COMENTARIOS
+FROM V3_TR_INDIVIDUALJL
+WHERE AUDIENCIA_PRELIM = 1 
+    AND AUDIENCIA_JUICIO = 1
+    AND FECHA_AUDIENCIA_PRELIM > FECHA_AUDIENCIA_JUICIO
+    AND FECHA_AUDIENCIA_PRELIM <> TO_DATE('09/09/1899','DD/MM/YYYY')
+    AND FECHA_AUDIENCIA_JUICIO <> TO_DATE('09/09/1899','DD/MM/YYYY') [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.ExpressionColumn.getColumnException(ExpressionColumn.java:244)
+	at org.h2.expression.ExpressionColumn.optimizeOther(ExpressionColumn.java:226)
+	at org.h2.expression.ExpressionColumn.optimize(ExpressionColumn.java:213)
+	at org.h2.command.query.Select.optimizeExpressionsAndPreserveAliases(Select.java:1285)
+	at org.h2.command.query.Select.prepareExpressions(Select.java:1167)
+	at org.h2.command.query.Query.prepare(Query.java:218)
+	at org.h2.command.Parser.prepareCommand(Parser.java:489)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:316)
+	at mx.org.querys.V3QIndividual.Fecha_Audiencia_Preliminar(V3QIndividual.java:139)
+	at Exportar_Valida.V3validaciones.Despliega_IndividualNE(V3validaciones.java:16150)
+	at Exportar_Valida.V3validaciones.Valida_LaboralesNE(V3validaciones.java:382)
+	at Pantallas_laborales.ValidaTR.lambda$jButton1ActionPerformed$0(ValidaTR.java:158)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-12-08 15:28:51.999792-06:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLSyntaxErrorException: Columna "PERIODO" no encontrada
+Column "PERIODO" not found; SQL statement:
+SELECT * FROM (
+SELECT 
+CLAVE_ORGANO, 
+EXPEDIENTE_CLAVE,
+DECODE(ESTATUS_EXPEDIENTE,1,'Solucionado')ESTATUS_EXPEDIENTE,
+decode(FASE_SOLI_EXPEDIENTE,7,'Huelga')FASE_SOLI_EXPEDIENTE,
+DECODE(ESTALLAMIENTO_HUELGA,'1','SI','2','NO')ESTALLAMIENTO_HUELGA,
+to_char(FECHA_ESTALLAM_HUELGA,'DD/MM/YYYY')FECHA_ESTALLAM_HUELGA,
+PERIODO
+FROM V3_TR_HUELGAJL WHERE FECHA_ESTALLAM_HUELGA IN (Null, '09/09/1899') AND FASE_SOLI_EXPEDIENTE = 7 AND ESTATUS_EXPEDIENTE = 1
+)
+ [42122-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:514)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:223)
+	at org.h2.message.DbException.get(DbException.java:199)
+	at org.h2.expression.ExpressionColumn.getColumnException(ExpressionColumn.java:244)
+	at org.h2.expression.ExpressionColumn.optimizeOther(ExpressionColumn.java:226)
+	at org.h2.expression.ExpressionColumn.optimize(ExpressionColumn.java:213)
+	at org.h2.command.query.Select.optimizeExpressionsAndPreserveAliases(Select.java:1285)
+	at org.h2.command.query.Select.prepareExpressions(Select.java:1167)
+	at org.h2.table.DerivedTable.<init>(DerivedTable.java:41)
+	at org.h2.command.query.Query.toTable(Query.java:1012)
+	at org.h2.command.Parser.readDerivedTableWithCorrelation(Parser.java:1849)
+	at org.h2.command.Parser.readTablePrimary(Parser.java:1720)
+	at org.h2.command.Parser.readTableReference(Parser.java:2268)
+	at org.h2.command.Parser.parseSelectFromPart(Parser.java:2718)
+	at org.h2.command.Parser.parseSelect(Parser.java:2824)
+	at org.h2.command.Parser.parseQueryPrimary(Parser.java:2708)
+	at org.h2.command.Parser.parseQueryTerm(Parser.java:2564)
+	at org.h2.command.Parser.parseQueryExpressionBody(Parser.java:2543)
+	at org.h2.command.Parser.parseQueryExpressionBodyAndEndOfQuery(Parser.java:2536)
+	at org.h2.command.Parser.parseQueryExpression(Parser.java:2529)
+	at org.h2.command.Parser.parseQuery(Parser.java:2498)
+	at org.h2.command.Parser.parsePrepared(Parser.java:627)
+	at org.h2.command.Parser.parse(Parser.java:592)
+	at org.h2.command.Parser.parse(Parser.java:564)
+	at org.h2.command.Parser.prepareCommand(Parser.java:483)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:316)
+	at mx.org.querys.V3QHuelga.HuelgaFechaEstallamientoNullNI(V3QHuelga.java:142)
+	at Exportar_Valida.V3validaciones.Despliega_HuelgaNE(V3validaciones.java:32403)
+	at Exportar_Valida.V3validaciones.Valida_LaboralesNE(V3validaciones.java:388)
+	at Pantallas_laborales.ValidaTR.lambda$jButton1ActionPerformed$0(ValidaTR.java:158)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+2026-12-08 15:33:25.425217-06:00 jdbc[3]: exception
+org.h2.jdbc.JdbcSQLDataException: Imposible interpretar la constante "TIMESTAMP" "09/09/1899"
+Cannot parse "TIMESTAMP" constant "09/09/1899"; SQL statement:
+SELECT * FROM (
+SELECT 
+CLAVE_ORGANO, 
+EXPEDIENTE_CLAVE,
+DECODE(ESTATUS_EXPEDIENTE,1,'Solucionado')ESTATUS_EXPEDIENTE,
+decode(FASE_SOLI_EXPEDIENTE,7,'Huelga')FASE_SOLI_EXPEDIENTE,
+DECODE(ESTALLAMIENTO_HUELGA,'1','SI','2','NO')ESTALLAMIENTO_HUELGA,
+to_char(FECHA_ESTALLAM_HUELGA,'DD/MM/YYYY')FECHA_ESTALLAM_HUELGA,COMENTARIOS
+
+FROM V3_TR_HUELGAJL WHERE FECHA_ESTALLAM_HUELGA IN (Null, '09/09/1899') AND FASE_SOLI_EXPEDIENTE = 7 AND ESTATUS_EXPEDIENTE = 1
+)
+ [22007-224]
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:518)
+	at org.h2.message.DbException.getJdbcSQLException(DbException.java:489)
+	at org.h2.message.DbException.get(DbException.java:212)
+	at org.h2.value.ValueTimestamp.parse(ValueTimestamp.java:88)
+	at org.h2.value.Value.convertToTimestamp(Value.java:2001)
+	at org.h2.value.Value.convertTo(Value.java:1174)
+	at org.h2.value.Value.convertTo(Value.java:1030)
+	at org.h2.expression.condition.ConditionInConstantSet.add(ConditionInConstantSet.java:74)
+	at org.h2.expression.condition.ConditionInConstantSet.<init>(ConditionInConstantSet.java:69)
+	at org.h2.expression.condition.ConditionIn.optimize2(ConditionIn.java:142)
+	at org.h2.expression.condition.ConditionIn.optimize(ConditionIn.java:122)
+	at org.h2.expression.condition.ConditionAndOr.optimize(ConditionAndOr.java:136)
+	at org.h2.expression.condition.ConditionAndOr.optimize(ConditionAndOr.java:136)
+	at org.h2.expression.Expression.optimizeCondition(Expression.java:148)
+	at org.h2.command.query.Select.prepareExpressions(Select.java:1177)
+	at org.h2.table.DerivedTable.<init>(DerivedTable.java:41)
+	at org.h2.command.query.Query.toTable(Query.java:1012)
+	at org.h2.command.Parser.readDerivedTableWithCorrelation(Parser.java:1849)
+	at org.h2.command.Parser.readTablePrimary(Parser.java:1720)
+	at org.h2.command.Parser.readTableReference(Parser.java:2268)
+	at org.h2.command.Parser.parseSelectFromPart(Parser.java:2718)
+	at org.h2.command.Parser.parseSelect(Parser.java:2824)
+	at org.h2.command.Parser.parseQueryPrimary(Parser.java:2708)
+	at org.h2.command.Parser.parseQueryTerm(Parser.java:2564)
+	at org.h2.command.Parser.parseQueryExpressionBody(Parser.java:2543)
+	at org.h2.command.Parser.parseQueryExpressionBodyAndEndOfQuery(Parser.java:2536)
+	at org.h2.command.Parser.parseQueryExpression(Parser.java:2529)
+	at org.h2.command.Parser.parseQuery(Parser.java:2498)
+	at org.h2.command.Parser.parsePrepared(Parser.java:627)
+	at org.h2.command.Parser.parse(Parser.java:592)
+	at org.h2.command.Parser.parse(Parser.java:564)
+	at org.h2.command.Parser.prepareCommand(Parser.java:483)
+	at org.h2.engine.SessionLocal.prepareLocal(SessionLocal.java:639)
+	at org.h2.engine.SessionLocal.prepareCommand(SessionLocal.java:559)
+	at org.h2.jdbc.JdbcConnection.prepareCommand(JdbcConnection.java:1166)
+	at org.h2.jdbc.JdbcPreparedStatement.<init>(JdbcPreparedStatement.java:93)
+	at org.h2.jdbc.JdbcConnection.prepareStatement(JdbcConnection.java:316)
+	at mx.org.querys.V3QHuelga.HuelgaFechaEstallamientoNullNI(V3QHuelga.java:142)
+	at Exportar_Valida.V3validaciones.Despliega_HuelgaNE(V3validaciones.java:32403)
+	at Exportar_Valida.V3validaciones.Valida_LaboralesNE(V3validaciones.java:388)
+	at Pantallas_laborales.ValidaTR.lambda$jButton1ActionPerformed$0(ValidaTR.java:158)
+	at java.base/java.lang.Thread.run(Thread.java:1474)
+Caused by: java.lang.NumberFormatException: For input string: "09/09/"
+	at java.base/java.lang.NumberFormatException.forInputString(NumberFormatException.java:67)
+	at java.base/java.lang.Integer.parseInt(Integer.java:565)
+	at java.base/java.lang.Integer.parseInt(Integer.java:662)
+	at org.h2.util.DateTimeUtils.parseDateValue(DateTimeUtils.java:190)
+	at org.h2.util.DateTimeUtils.parseTimestamp(DateTimeUtils.java:338)
+	at org.h2.value.ValueTimestamp.parse(ValueTimestamp.java:86)
+	... 38 more

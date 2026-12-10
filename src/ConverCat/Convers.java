@@ -1067,6 +1067,10 @@ public class Convers {
             return null;
         } else {
             if (!esNumero(campo)) {
+                if(campo.trim().toUpperCase().equals("NO_IDENTIFICADO"))
+                {
+                 return "99";
+                }    
                 String sql = "SELECT ID_SUBSECTOR FROM V3_TC_SUBSECTOR_RAMAJL "
                         + "WHERE UPPER(TRIM(DESCRIPCION)) = ?";
                 try ( PreparedStatement ps = con.prepareStatement(sql)) {

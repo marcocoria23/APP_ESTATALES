@@ -329,6 +329,16 @@ public class QNuevos {
         return ejecutar3Cols(sql);
     }
     
+      public ArrayList<String[]> Individual_FaseSolTSA2() {
+        String sql = "SELECT CLAVE_ORGANO,EXPEDIENTE_CLAVE,FASE_SOLI_EXPEDIENTE,COMENTARIOS FROM V3_TR_INDIVIDUALJL\n" +
+"WHERE ESTATUS_EXPEDIENTE=1\n" +
+"AND FASE_SOLI_EXPEDIENTE=4\n" +
+"AND (TRAMITACION_DEPURACION NOT IN (2,9)\n" +
+"OR AUDIENCIA_PRELIM NOT IN (2,9) OR\n" +
+"AUDIENCIA_JUICIO NOT IN (2,9))";
+        return ejecutar3Cols(sql);
+    }
+    
     public ArrayList<String[]> Individual_FaseSolTPAD() {
         String sql = "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, DECODE(FASE_SOLI_EXPEDIENTE, \n"
                 + "       1, 'Audiencia preliminar',\n"
@@ -348,6 +358,16 @@ public class QNuevos {
                 + "  AND AUDIENCIA_JUICIO = 2\n"
                 + "  AND ESTATUS_EXPEDIENTE = 1\n"
                 + "  AND FASE_SOLI_EXPEDIENTE NOT IN (3,99)";
+        return ejecutar3Cols(sql);
+    }
+    
+     public ArrayList<String[]> Individual_FaseSolTPAD2() {
+        String sql = "SELECT CLAVE_ORGANO,EXPEDIENTE_CLAVE,FASE_SOLI_EXPEDIENTE,COMENTARIOS FROM V3_TR_INDIVIDUALJL\n" +
+"WHERE ESTATUS_EXPEDIENTE=1\n" +
+"AND FASE_SOLI_EXPEDIENTE=3\n" +
+"AND (TRAMITACION_DEPURACION NOT IN (1,9)\n" +
+"OR AUDIENCIA_PRELIM NOT IN (2,9) OR\n" +
+"AUDIENCIA_JUICIO NOT IN (2,9))";
         return ejecutar3Cols(sql);
     }
     
@@ -396,6 +416,16 @@ public class QNuevos {
                 + "    AND AUDIENCIA_JUICIO = 2 \n"
                 + "    AND ESTATUS_EXPEDIENTE = 1\n"
                 + "    AND FASE_SOLI_EXPEDIENTE NOT IN (1,99)";
+        return ejecutar3Cols(sql);
+    }
+    
+      public ArrayList<String[]> Individual_FaseSolAP2() {
+        String sql = "SELECT CLAVE_ORGANO,EXPEDIENTE_CLAVE,FASE_SOLI_EXPEDIENTE,COMENTARIOS FROM V3_TR_INDIVIDUALJL\n" +
+"WHERE ESTATUS_EXPEDIENTE=1\n" +
+"AND FASE_SOLI_EXPEDIENTE=1\n" +
+"AND (TRAMITACION_DEPURACION NOT IN (2,9)\n" +
+"OR AUDIENCIA_PRELIM NOT IN (1,9) OR\n" +
+"AUDIENCIA_JUICIO NOT IN (2,9))";
         return ejecutar3Cols(sql);
     }
     
@@ -452,6 +482,16 @@ public class QNuevos {
         return ejecutar3Cols(sql);
     }
     
+     public ArrayList<String[]> Individual_FaseSolAJ2() {
+        String sql = "SELECT CLAVE_ORGANO,EXPEDIENTE_CLAVE,FASE_SOLI_EXPEDIENTE,COMENTARIOS FROM V3_TR_INDIVIDUALJL\n" +
+"WHERE ESTATUS_EXPEDIENTE=1\n" +
+"AND FASE_SOLI_EXPEDIENTE=2\n" +
+"AND (TRAMITACION_DEPURACION NOT IN (2,9)\n" +
+"OR AUDIENCIA_PRELIM NOT IN (1,9) OR\n" +
+"AUDIENCIA_JUICIO NOT IN (1,9))";
+        return ejecutar3Cols(sql);
+    }
+    
     public ArrayList<String[]> Individual_FechaUAPAPAJ() {
         String sql = "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, COMENTARIOS \n"
                 + "FROM V3_TR_INDIVIDUALJL\n"
@@ -501,8 +541,21 @@ public class QNuevos {
                 + "    AND AUDIENCIA_JUICIO = 2\n"
                 + "    AND ESTATUS_EXPEDIENTE = 1\n"
                 + "    AND FASE_SOLI_EXPEDIENTE NOT IN (3,99)";
+       return ejecutar3Cols(sql);
+    }
+    
+    public ArrayList<String[]> Colectivo_FaseSolTPAD2() {
+        String sql = "SELECT CLAVE_ORGANO,EXPEDIENTE_CLAVE,FASE_SOLI_EXPEDIENTE,COMENTARIOS FROM V3_TR_COLECTIVOJL\n" +
+"WHERE ESTATUS_EXPEDIENTE=1\n" +
+"AND FASE_SOLI_EXPEDIENTE=3\n" +
+"AND (\n" +
+" AUTO_DEPURACION NOT IN (1,9) OR\n" +
+"AUDIENCIA_JUICIO NOT IN (2,9))";
         return ejecutar3Cols(sql);
     }
+    
+    
+    
     
     public ArrayList<String[]> Colectivo_FechaAP() {
         String sql = "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, COMENTARIOS \n"
@@ -546,6 +599,17 @@ public class QNuevos {
                     + "    AND AUDIENCIA_JUICIO = 1\n"
                     + "    AND ESTATUS_EXPEDIENTE = 1\n"
                     + "    AND FASE_SOLI_EXPEDIENTE NOT IN (2,99)";
+        return ejecutar3Cols(sql);
+    }
+    
+     public ArrayList<String[]> Colectivo_FaseSoliAJ2() {
+        String sql = "SELECT CLAVE_ORGANO,EXPEDIENTE_CLAVE,FASE_SOLI_EXPEDIENTE,COMENTARIOS\n" +
+"FROM V3_TR_COLECTIVOJL\n" +
+"WHERE ESTATUS_EXPEDIENTE=1\n" +
+"AND FASE_SOLI_EXPEDIENTE=2\n" +
+"AND (\n" +
+" AUTO_DEPURACION NOT IN (2,9) OR\n" +
+"AUDIENCIA_JUICIO NOT IN (1,9))";
         return ejecutar3Cols(sql);
     }
     

@@ -96,6 +96,32 @@ public class V3QColectivo {
 
         return Array;
     }
+     
+       public ArrayList<String[]> FASE_SOLI_NI(Connection con) {
+         ArrayList<String[]> Array = new ArrayList<>();
+        String sql =
+            "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, DECODE(ESTATUS_DEMANDA, 1 , 'Admitida') AS ESTATUS_DEMANDA,  DECODE(ESTATUS_EXPEDIENTE, 1, 'Solucionado' ) AS ESTATUS_EXPEDIENTE, NVL(DECODE(FASE_SOLI_EXPEDIENTE, 99, 'No identificado'),'Null') as FASE_SOLI_EXPEDIENTE, COMENTARIOS\n" +
+"FROM V3_TR_COLECTIVOJL\n" +
+"WHERE (FASE_SOLI_EXPEDIENTE = 99\n" +
+"       OR FASE_SOLI_EXPEDIENTE IS NULL) AND ESTATUS_DEMANDA=1 AND ESTATUS_EXPEDIENTE=1\n";
+        try (
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("FECHA_ACTO_PROCESAL"),
+                    rs.getString("COMENTARIOS")
+                });
+            }
+
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en Año_JudicialCampeche", ex);
+        }
+
+        return Array;
+    }
     
     
     // ------------------------------------------------------------
@@ -506,7 +532,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -545,7 +571,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_ADMI_DEMANDA"),
@@ -583,7 +609,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -621,7 +647,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -659,7 +685,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -697,7 +723,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -735,7 +761,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -773,7 +799,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_APERTURA_EXPEDIENTE"),
@@ -817,7 +843,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),
@@ -858,7 +884,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),
@@ -899,7 +925,7 @@ public class V3QColectivo {
 
             while (rs.next()) {
                 Array.add(new String[]{
-                    rs.getString("ENTIDAD_CLAVE"),
+                    
                     rs.getString("CLAVE_ORGANO"),
                     rs.getString("EXPEDIENTE_CLAVE"),
                     rs.getString("FECHA_AUDIEN_CELEBRADA"),

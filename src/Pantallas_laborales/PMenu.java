@@ -7,6 +7,7 @@ package Pantallas_laborales;
 
 
 import Conexion.ConexionH2;
+import Exportar_Valida.ExportadorTablasH2;
 import Prepara_Info.ExtraeExe;
 import QuerysH2.Execute;
 import java.io.File;
@@ -84,6 +85,7 @@ public class PMenu extends javax.swing.JFrame {
         jMenuItem3 = new javax.swing.JMenuItem();
         jMenuItem4 = new javax.swing.JMenuItem();
         jMenuItem5 = new javax.swing.JMenuItem();
+        jMenuItem7 = new javax.swing.JMenuItem();
         jMenu1 = new javax.swing.JMenu();
         jMenuItem1 = new javax.swing.JMenuItem();
         jMenuItem2 = new javax.swing.JMenuItem();
@@ -176,7 +178,7 @@ public class PMenu extends javax.swing.JFrame {
 
         jLabel4.setFont(new java.awt.Font("Segoe UI", 1, 18)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(0, 51, 153));
-        jLabel4.setText("V1.2");
+        jLabel4.setText("V1.3");
         getContentPane().add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(540, 280, -1, -1));
 
         jLabel5.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
@@ -239,6 +241,15 @@ public class PMenu extends javax.swing.JFrame {
             }
         });
         jMenu4.add(jMenuItem5);
+
+        jMenuItem7.setIcon(new javax.swing.ImageIcon(getClass().getResource("/Ico/ExportaCSV.png"))); // NOI18N
+        jMenuItem7.setText("Exportar a CSV");
+        jMenuItem7.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jMenuItem7ActionPerformed(evt);
+            }
+        });
+        jMenu4.add(jMenuItem7);
 
         jMenuBar1.add(jMenu4);
 
@@ -394,6 +405,11 @@ public class PMenu extends javax.swing.JFrame {
 }).start();
     }//GEN-LAST:event_jMenuItem6ActionPerformed
 
+    private void jMenuItem7ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jMenuItem7ActionPerformed
+        // TODO add your handling code here:
+         ExportadorTablasH2.exportarTodasLasTablas(this);
+    }//GEN-LAST:event_jMenuItem7ActionPerformed
+
     public static void iniciarReloj(JLabel label) {
     SimpleDateFormat formato =
             new SimpleDateFormat("dd/MM/yyyy HH:mm:ss");
@@ -474,6 +490,7 @@ public class PMenu extends javax.swing.JFrame {
     private javax.swing.JMenuItem jMenuItem4;
     private javax.swing.JMenuItem jMenuItem5;
     private javax.swing.JMenuItem jMenuItem6;
+    private javax.swing.JMenuItem jMenuItem7;
     private javax.swing.JTextField jTextField1;
     private javax.swing.JTextField jTextField2;
     private javax.swing.JTextField jTextField3;

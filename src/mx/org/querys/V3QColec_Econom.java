@@ -12,7 +12,91 @@ import java.util.logging.Logger;
 public class V3QColec_Econom {
 
 private static final Logger LOG = Logger.getLogger(V3QColec_Econom.class.getName());
-    
+          public ArrayList<String[]> Colec_Econom_ValFechas(Connection con) {
+        ArrayList<String[]> Array = new ArrayList<>();
+        String sql = " WITH DATOS AS (SELECT\n" +
+"        CLAVE_ORGANO,\n" +
+"        EXPEDIENTE_CLAVE,\n" +
+"        CAST(FECHA_PRES_DEMANDA AS DATE) AS FECHA_PRES_DEMANDA,\n" +
+"        CAST(FECHA_APERTURA_EXPEDIENTE AS DATE) AS FECHA_APERTURA_EXPEDIENTE,\n" +
+"        CAST(FECHA_ADMISION_DEMANDA AS DATE) AS FECHA_ADMISION_DEMANDA,\n" +
+"        CAST(FECHA_AUDIENCIA_ECONOM AS DATE) AS FECHA_AUDIENCIA_ECONOM,\n" +
+"        CAST(FECHA_ACTO_PROCESAL AS DATE) AS FECHA_ACTO_PROCESAL,\n" +
+"        CAST(FECHA_RESOLUCION AS DATE) AS FECHA_RESOLUCION\n" +
+"    FROM V3_TR_COLECT_ECONOMJL),\n" +
+"FECHAS AS (\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE,  \n" +
+"           'FECHA_PRES_DEMANDA (FECHA PRESENTACION DE LA DEMANDA)' AS CAMPO, 1 AS ORDEN, FECHA_PRES_DEMANDA AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_PRES_DEMANDA IS NOT NULL\n" +
+"      AND FECHA_PRES_DEMANDA <> DATE '1899-09-09'\n" +
+"    UNION ALL\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE,  \n" +
+"           'FECHA_APERTURA_EXPEDIENTE (FECHA APERTURA DEL EXPEDIENTE)' AS CAMPO, 2 AS ORDEN, FECHA_APERTURA_EXPEDIENTE AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_APERTURA_EXPEDIENTE IS NOT NULL\n" +
+"      AND FECHA_APERTURA_EXPEDIENTE <> DATE '1899-09-09'\n" +
+"    UNION ALL\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, \n" +
+"           'FECHA_ADMISION_DEMANDA (FECHA DE ADMISION DE LA DEMANDA)' AS CAMPO, 3 AS ORDEN, FECHA_ADMISION_DEMANDA AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_ADMISION_DEMANDA IS NOT NULL\n" +
+"      AND FECHA_ADMISION_DEMANDA <> DATE '1899-09-09'\n" +
+"    UNION ALL\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE,  \n" +
+"           'FECHA_AUDIENCIA_ECONOM (FECHA DE AUDIENCIA COLECTIVO ECONMICO)' AS CAMPO, 4 AS ORDEN, FECHA_AUDIENCIA_ECONOM AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_AUDIENCIA_ECONOM IS NOT NULL\n" +
+"      AND FECHA_AUDIENCIA_ECONOM <> DATE '1899-09-09'\n" +
+"    UNION ALL\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, \n" +
+"           'FECHA_ACTO_PROCESAL (FECHA ULTIMO ACTO PROCESAL)' AS CAMPO, 5 AS ORDEN, FECHA_ACTO_PROCESAL AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_ACTO_PROCESAL IS NOT NULL\n" +
+"      AND FECHA_ACTO_PROCESAL <> DATE '1899-09-09'\n" +
+"    UNION ALL\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, \n" +
+"           'FECHA_RESOLUCION (FECHA DICTO RESOLUCION)' AS CAMPO, 6 AS ORDEN, FECHA_RESOLUCION AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_RESOLUCION IS NOT NULL\n" +
+"      AND FECHA_RESOLUCION <> DATE '1899-09-09'\n" +
+")\n" +
+"SELECT\n" +
+"    A.CLAVE_ORGANO,\n" +
+"    A.EXPEDIENTE_CLAVE,\n" +
+"    'V3_TR_COLECT_ECONOMJL' AS TABLA,\n" +
+"    A.CAMPO AS CAMPO_ANTERIOR,\n" +
+"    B.CAMPO AS CAMPO_POSTERIOR,\n" +
+"    FORMATDATETIME(A.FECHA, 'dd/MM/yyyy') AS FECHA_ANTERIOR,\n" +
+"    FORMATDATETIME(B.FECHA, 'dd/MM/yyyy') AS FECHA_POSTERIOR,\n" +
+"    DATEDIFF('DAY', B.FECHA, A.FECHA) AS DIFERENCIA_DIAS,\n" +
+"    A.CAMPO || ' no puede ser mayor a ' || B.CAMPO AS DETALLE\n" +
+"FROM FECHAS A\n" +
+"INNER JOIN FECHAS B\n" +
+"    ON \n" +
+"    A.CLAVE_ORGANO = B.CLAVE_ORGANO\n" +
+"   AND A.EXPEDIENTE_CLAVE = B.EXPEDIENTE_CLAVE\n" +
+"   AND A.ORDEN < B.ORDEN\n" +
+"WHERE A.FECHA > B.FECHA\n" +
+"ORDER BY A.CLAVE_ORGANO, A.EXPEDIENTE_CLAVE, A.ORDEN, B.ORDEN";
+        try (
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                     rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("DETALLE")
+                });
+            }
+
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en Colec_Econom_credito_ValFechas", ex);
+        }
+
+        return Array;
+    }
+          
       public ArrayList<String[]> EconomicoFechaAperturaMenor2020(Connection con) {
         ArrayList<String[]> Array = new ArrayList<>();
         String sql =

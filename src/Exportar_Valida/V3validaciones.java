@@ -33,42 +33,8 @@ import javax.swing.JFrame;
 import javax.swing.JOptionPane;
 import javax.swing.JProgressBar;
 import javax.swing.border.Border;
-import mx.org.querys.NotNull.V3Colect_Econom;
-import mx.org.querys.NotNull.V3Colectivo;
-import mx.org.querys.NotNull.V3Control_expediente;
-import mx.org.querys.NotNull.V3Ejecucion;
-import mx.org.querys.NotNull.V3Huelga;
-import mx.org.querys.NotNull.V3Individual;
-import mx.org.querys.NotNull.V3Ordinario;
-import mx.org.querys.NotNull.V3Paraprocesal;
-import mx.org.querys.NotNull.V3Part_Act_colectivo;
-import mx.org.querys.NotNull.V3Part_Act_huelga;
-import mx.org.querys.NotNull.V3Part_Act_ordinario;
-import mx.org.querys.NotNull.V3Part_Dem_ordinario;
-import mx.org.querys.NotNull.V3Part_Act_individual;
-import mx.org.querys.NotNull.V3Part_Dem_colectivo;
-import mx.org.querys.NotNull.V3Part_Dem_huelga;
-import mx.org.querys.NotNull.V3Part_Dem_individual;
-import mx.org.querys.NotNull.V3_Audiencias;
-import mx.org.querys.V3QAudiencias;
-import mx.org.querys.V3QColec_Econom;
-import mx.org.querys.V3QColectivo;
-import mx.org.querys.V3QDesgloses;
-import mx.org.querys.V3QEjecucion;
-import mx.org.querys.V3QHuelga;
-import mx.org.querys.V3QIndividual;
-import mx.org.querys.V3QOrdinario;
-import mx.org.querys.V3QParaprocesal;
-import mx.org.querys.V3QPart_act_colectivo;
-import mx.org.querys.V3QPart_dem_colectivo;
-import mx.org.querys.V3QPart_act_huelga;
-import mx.org.querys.V3QPart_dem_huelga;
-import mx.org.querys.V3QPart_act_individual;
-import mx.org.querys.V3QPart_dem_individual;
-import mx.org.querys.V3QPart_act_nat_eco;
-import mx.org.querys.V3QPart_dem_nat_eco;
-import mx.org.querys.V3QPart_act_ordinario;
-import mx.org.querys.V3QPart_dem_ordinario;
+import mx.org.querys.NotNull.*;
+import mx.org.querys.*;
 import org.apache.poi.hssf.usermodel.HSSFCell;
 import org.apache.poi.hssf.usermodel.HSSFCellStyle;
 import org.apache.poi.hssf.usermodel.HSSFFont;
@@ -372,6 +338,20 @@ public class V3validaciones {
         hoja17.setColumnWidth((short) 3, (short) 6000);
         hoja17.setColumnWidth((short) 4, (short) 30000);
 
+          HSSFSheet hoja18 = libro.createSheet("Pref_credito");
+        hoja18.setColumnWidth((short) 0, (short) 6000);
+        hoja18.setColumnWidth((short) 1, (short) 6000);
+        hoja18.setColumnWidth((short) 2, (short) 6000);
+        hoja18.setColumnWidth((short) 3, (short) 6000);
+        hoja18.setColumnWidth((short) 4, (short) 30000);
+        
+       HSSFSheet hoja19 = libro.createSheet("Tercerias");
+        hoja19.setColumnWidth((short) 0, (short) 6000);
+        hoja19.setColumnWidth((short) 1, (short) 6000);
+        hoja19.setColumnWidth((short) 2, (short) 6000);
+        hoja19.setColumnWidth((short) 3, (short) 6000);
+        hoja19.setColumnWidth((short) 4, (short) 30000);
+        
         ResumenNE(libro, hojaresumenval, estiloCelda0, estiloCeldabordes0, encabezado, estiloCelda1);
         Desglose(libro, hoja0, estiloCelda0, estiloCelda1, estiloCeldabordes0, PAmarillo, progressBar, con);
         Despliega_Control_Expediente(libro, hojaControl_expe, estiloCelda0, estiloCelda1, estiloCeldabordes0,progressBar, con);
@@ -393,10 +373,12 @@ public class V3validaciones {
         Despliega_Part_Dem_Nat_econo(libro, hoja15, estiloCelda0, estiloCelda1, estiloCeldabordes0, estiloCelda2,progressBar, con);
         Despliega_ParaprocesalNE(libro, hoja16, hojaresumenval, estiloCelda0, estiloCelda1, estiloCeldabordes0, PAmarillo,progressBar, con);
         Despliega_Ejecucion(libro, hoja17, hojaresumenval, estiloCelda0, estiloCelda1, estiloCeldabordes0, PAmarillo,progressBar, con);
+        Despliega_Pref_credito(libro, hoja18, hojaresumenval, estiloCelda0, estiloCelda1, estiloCeldabordes0, PAmarillo,progressBar, con);
+        Despliega_Tercerias(libro, hoja19, hojaresumenval, estiloCelda0, estiloCelda1, estiloCeldabordes0, PAmarillo,progressBar, con);
         SaveFileTo(libro,progressBar,f);
     }
 
-    public void ResumenNE(HSSFWorkbook libro, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCeldabordes0, String encabezado, HSSFCellStyle estiloCelda1) {
+  public void ResumenNE(HSSFWorkbook libro, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCeldabordes0, String encabezado, HSSFCellStyle estiloCelda1) {
 
        // PValidacion validacion = new PValidacion();
 
@@ -1098,7 +1080,7 @@ public class V3validaciones {
 
     }
 
-    public void Despliega_Control_Expediente(HSSFWorkbook libro, HSSFSheet hojaControl_expe, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, JProgressBar progressBar, Connection con) {
+  public void Despliega_Control_Expediente(HSSFWorkbook libro, HSSFSheet hojaControl_expe, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, JProgressBar progressBar, Connection con) {
         V3Control_expediente CE = new V3Control_expediente();
         int conEnc = 1, conDat = 2, coni = 1;
         //fecha de admision de la demanda
@@ -1549,7 +1531,7 @@ public class V3validaciones {
         progressBar.setValue(10);
     }
 
-    public void Despliega_Audiencias(HSSFWorkbook libro, HSSFSheet hojaAudiencias, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, JProgressBar progressBar, Connection con) {
+  public void Despliega_Audiencias(HSSFWorkbook libro, HSSFSheet hojaAudiencias, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, JProgressBar progressBar, Connection con) {
         V3_Audiencias NNV3_Audiencias = new V3_Audiencias();
         V3QAudiencias Audiencias = new V3QAudiencias();
 
@@ -3438,7 +3420,7 @@ public class V3validaciones {
         progressBar.setValue(15);
     }
 
-    public void Despliega_OrdinarioNE(HSSFWorkbook libro, HSSFSheet hoja1, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
+  public void Despliega_OrdinarioNE(HSSFWorkbook libro, HSSFSheet hoja1, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
 
         V3QOrdinario Ordinario = new V3QOrdinario();
         V3Ordinario NNOrdinario = new V3Ordinario();
@@ -3457,7 +3439,84 @@ public class V3validaciones {
         hoja1.addMergedRegion(new Region(0, (short) 0, 0, (short) 4));
         celda0.setCellValue(texto0);
         row0.setHeight((short) 600);
+        
+        ArrayResult = Ordinario.Ordinario_ValFechas(con);
+        if (ArrayResult.size() > 0) {
+            System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+            HSSFRow fila00 = hojaresumenval.createRow(2);
+            HSSFCell celda00 = fila00.createCell((short) 1);
+            celda00.setCellStyle(PAmarillo);
 
+            // ENCABEZADOS
+            HSSFRow filaEncabezado = hoja1.createRow(conEnc);
+            filaEncabezado.setHeight((short) 600);
+
+            HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+            celda1.setCellStyle(estiloCelda1);
+            celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+            HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+            celda2.setCellStyle(estiloCelda1);
+            celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+            HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+            celda5.setCellStyle(estiloCelda1);
+            celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+            
+            HSSFCell celda3 = filaEncabezado.createCell((short) 3);
+            celda3.setCellStyle(estiloCelda1);
+            celda3.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda3.setCellValue(new HSSFRichTextString("Total de casos"));
+
+
+            // CREAR UNA FILA POR CADA REGISTRO SIN AGRUPAR EXPEDIENTES
+            int filaActual = conEnc + 1;
+
+            for (int i = 0; i < ArrayResult.size(); i++) {
+
+                String[] parts = (String[]) ArrayResult.get(i);
+
+                String claveOrgano = parts[0];
+                String claveExpediente = parts[1];
+                String observacion = parts[2];
+
+                // CREAR FILA DE DATOS
+                HSSFRow filaDatos = hoja1.createRow(filaActual);
+                filaDatos.setHeight((short) 300);
+
+                // CLAVE DEL ORGANO
+                HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                celdaOrgano.setCellStyle(estiloCeldabordes0);
+                celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                // CLAVE DEL EXPEDIENTE
+                HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                celdaExpediente.setCellStyle(estiloCeldabordes0);
+                celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaExpediente.setCellValue(new HSSFRichTextString(claveExpediente));
+
+                // OBSERVACIONES
+                HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                celdaObs.setCellStyle(estiloCeldabordes0);
+                celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaObs.setCellValue(new HSSFRichTextString(observacion));
+
+                filaActual++;
+            }
+
+            // ACTUALIZAR CONTADORES
+            coni = ArrayResult.size();
+            System.out.println("contador i: " + coni);
+            conEnc = conEnc + coni + 1;
+            conDat = conDat + coni + 1;
+            coni = 1;
+            System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+        }  
+        
         ArrayResult = Ordinario.FECHA_APERTURA_NI(con);
         if (ArrayResult.size() > 0) {
             System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
@@ -10861,7 +10920,7 @@ public class V3validaciones {
         progressBar.setValue(20);
     }
 
-    public void Despliega_Part_Act_Ordinario(HSSFWorkbook libro, HSSFSheet hoja2, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_Act_Ordinario(HSSFWorkbook libro, HSSFSheet hoja2, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_act_ordinario Part_ordinarioNE = new V3QPart_act_ordinario();
         V3Part_Act_ordinario NNPart_Act_ordinario = new V3Part_Act_ordinario();
         Border border = BorderFactory.createTitledBorder("Cargando...Part Act Ordinario");
@@ -11662,7 +11721,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(25);
     }
 
-    public void Despliega_Part_Dem_Ordinario(HSSFWorkbook libro, HSSFSheet hoja3, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_Dem_Ordinario(HSSFWorkbook libro, HSSFSheet hoja3, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_dem_ordinario Part_ordinarioNE = new V3QPart_dem_ordinario();
         V3Part_Dem_ordinario NNPart_Dem_ordinario = new V3Part_Dem_ordinario();
         Border border = BorderFactory.createTitledBorder("Cargando...Part Dem Ordinario");
@@ -12374,7 +12433,7 @@ if (ArrayResult.size() > 0) {
 
     }
 
-    public void Despliega_IndividualNE(HSSFWorkbook libro, HSSFSheet hoja4, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
+  public void Despliega_IndividualNE(HSSFWorkbook libro, HSSFSheet hoja4, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
 
         V3QIndividual Individual = new V3QIndividual();
         V3Individual NNindividual = new V3Individual();
@@ -12393,6 +12452,82 @@ if (ArrayResult.size() > 0) {
         celda0.setCellValue(texto0);
         row0.setHeight((short) 600);
 
+        ArrayResult = Individual.Individual_ValFechas(con);
+        if (ArrayResult.size() > 0) {
+            System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+            HSSFRow fila00 = hojaresumenval.createRow(2);
+            HSSFCell celda00 = fila00.createCell((short) 1);
+            celda00.setCellStyle(PAmarillo);
+
+            // ENCABEZADOS
+            HSSFRow filaEncabezado = hoja4.createRow(conEnc);
+            filaEncabezado.setHeight((short) 600);
+
+            HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+            celda1.setCellStyle(estiloCelda1);
+            celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+            HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+            celda2.setCellStyle(estiloCelda1);
+            celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+            HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+            celda5.setCellStyle(estiloCelda1);
+            celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+            
+                        HSSFCell celda5A = filaEncabezado.createCell((short) 3);
+            celda5A.setCellStyle(estiloCelda1);
+            celda5A.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5A.setCellValue(new HSSFRichTextString("Total de casos"));
+
+            // CREAR UNA FILA POR CADA REGISTRO SIN AGRUPAR EXPEDIENTES
+            int filaActual = conEnc + 1;
+
+            for (int i = 0; i < ArrayResult.size(); i++) {
+
+                String[] parts = (String[]) ArrayResult.get(i);
+
+                String claveOrgano = parts[0];
+                String claveExpediente = parts[1];
+                String observacion = parts[2];
+
+                // CREAR FILA DE DATOS
+                HSSFRow filaDatos = hoja4.createRow(filaActual);
+                filaDatos.setHeight((short) 300);
+
+                // CLAVE DEL ORGANO
+                HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                celdaOrgano.setCellStyle(estiloCeldabordes0);
+                celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                // CLAVE DEL EXPEDIENTE
+                HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                celdaExpediente.setCellStyle(estiloCeldabordes0);
+                celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaExpediente.setCellValue(new HSSFRichTextString(claveExpediente));
+
+                // OBSERVACIONES
+                HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                celdaObs.setCellStyle(estiloCeldabordes0);
+                celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaObs.setCellValue(new HSSFRichTextString(observacion));
+
+                filaActual++;
+            }
+
+            // ACTUALIZAR CONTADORES
+            coni = ArrayResult.size();
+            System.out.println("contador i: " + coni);
+            conEnc = conEnc + coni + 1;
+            conDat = conDat + coni + 1;
+            coni = 1;
+            System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+        } 
+        
         ArrayResult = Individual.FECHA_APERTURA_NI(con);
         if (ArrayResult.size() > 0) {
             System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
@@ -19229,7 +19364,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(35);
     }
 
-    private int[] bloqueValidacionesNuevas(HSSFSheet hoja4, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, QNuevos Q, int conEnc, int conDat, int coni) {
+  private int[] bloqueValidacionesNuevas(HSSFSheet hoja4, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, QNuevos Q, int conEnc, int conDat, int coni) {
 
         ArrayResult = Q.Individual_FaseSolTSA();
         if (ArrayResult.size() > 0) {
@@ -20592,7 +20727,7 @@ if (ArrayResult.size() > 0) {
         return new int[]{conEnc, conDat, coni};
     }
 
-    public void Despliega_Part_Act_Individual(HSSFWorkbook libro, HSSFSheet hoja5, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_Act_Individual(HSSFWorkbook libro, HSSFSheet hoja5, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_act_individual Part_individualNE = new V3QPart_act_individual();
         V3Part_Act_individual NNV3Part_Act_individual = new V3Part_Act_individual();
         Border border = BorderFactory.createTitledBorder("Cargando...Par Act Individual");
@@ -21193,7 +21328,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(40);
     }
 
-    public void Despliega_Part_Dem_Individual(HSSFWorkbook libro, HSSFSheet hoja6, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_Dem_Individual(HSSFWorkbook libro, HSSFSheet hoja6, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_dem_individual Part_individualNE = new V3QPart_dem_individual();
         V3Part_Dem_individual NNPart_Dem_individual = new V3Part_Dem_individual();
         Border border = BorderFactory.createTitledBorder("Cargando...Par Dem Individual");
@@ -21891,7 +22026,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(45);
     }
 
-    public void Despliega_ColectivoNE(HSSFWorkbook libro, HSSFSheet hoja7, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
+  public void Despliega_ColectivoNE(HSSFWorkbook libro, HSSFSheet hoja7, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
 
         V3QColectivo Colectivo = new V3QColectivo();
         V3Colectivo NNColectivo = new V3Colectivo();
@@ -21910,6 +22045,82 @@ if (ArrayResult.size() > 0) {
         celda0.setCellValue(texto0);
         row0.setHeight((short) 600);
 
+        ArrayResult = Colectivo.Colectivo_ValFechas(con);
+        if (ArrayResult.size() > 0) {
+            System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+            HSSFRow fila00 = hojaresumenval.createRow(2);
+            HSSFCell celda00 = fila00.createCell((short) 1);
+            celda00.setCellStyle(PAmarillo);
+
+            // ENCABEZADOS
+            HSSFRow filaEncabezado = hoja7.createRow(conEnc);
+            filaEncabezado.setHeight((short) 600);
+
+            HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+            celda1.setCellStyle(estiloCelda1);
+            celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+            HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+            celda2.setCellStyle(estiloCelda1);
+            celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+            HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+            celda5.setCellStyle(estiloCelda1);
+            celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+
+            HSSFCell celda5A = filaEncabezado.createCell((short) 3);
+            celda5A.setCellStyle(estiloCelda1);
+            celda5A.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5A.setCellValue(new HSSFRichTextString("Total de casos"));
+            
+            // CREAR UNA FILA POR CADA REGISTRO SIN AGRUPAR EXPEDIENTES
+            int filaActual = conEnc + 1;
+
+            for (int i = 0; i < ArrayResult.size(); i++) {
+
+                String[] parts = (String[]) ArrayResult.get(i);
+
+                String claveOrgano = parts[0];
+                String claveExpediente = parts[1];
+                String observacion = parts[2];
+
+                // CREAR FILA DE DATOS
+                HSSFRow filaDatos = hoja7.createRow(filaActual);
+                filaDatos.setHeight((short) 300);
+
+                // CLAVE DEL ORGANO
+                HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                celdaOrgano.setCellStyle(estiloCeldabordes0);
+                celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                // CLAVE DEL EXPEDIENTE
+                HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                celdaExpediente.setCellStyle(estiloCeldabordes0);
+                celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaExpediente.setCellValue(new HSSFRichTextString(claveExpediente));
+
+                // OBSERVACIONES
+                HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                celdaObs.setCellStyle(estiloCeldabordes0);
+                celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaObs.setCellValue(new HSSFRichTextString(observacion));
+
+                filaActual++;
+            }
+
+            // ACTUALIZAR CONTADORES
+            coni = ArrayResult.size();
+            System.out.println("contador i: " + coni);
+            conEnc = conEnc + coni + 1;
+            conDat = conDat + coni + 1;
+            coni = 1;
+            System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+        }  
+        
         ArrayResult = Colectivo.FECHA_APERTURA_NI(con);
         if (ArrayResult.size() > 0) {
             System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
@@ -27588,7 +27799,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(50);
     }
 
-    public void Despliega_Part_Act_Colectivo(HSSFWorkbook libro, HSSFSheet hoja8, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_Act_Colectivo(HSSFWorkbook libro, HSSFSheet hoja8, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_act_colectivo Part_colectivoNE = new V3QPart_act_colectivo();
         V3Part_Act_colectivo NNPart_Act_colectivo = new V3Part_Act_colectivo();
         Border border = BorderFactory.createTitledBorder("Cargando...Part Act Colectivo");
@@ -28351,7 +28562,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(55);
     }
 
-    public void Despliega_Part_Dem_Colectivo(HSSFWorkbook libro, HSSFSheet hoja9, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_Dem_Colectivo(HSSFWorkbook libro, HSSFSheet hoja9, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_dem_colectivo Part_colectivoNE = new V3QPart_dem_colectivo();
         V3Part_Dem_colectivo NNV3Part_Dem_colectivo = new V3Part_Dem_colectivo();
         Border border = BorderFactory.createTitledBorder("Cargando...Part Dem Colectivo");
@@ -29301,7 +29512,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(60);
     }
 
-    public void Despliega_HuelgaNE(HSSFWorkbook libro, HSSFSheet hoja10, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
+  public void Despliega_HuelgaNE(HSSFWorkbook libro, HSSFSheet hoja10, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
         V3QHuelga Huelga = new V3QHuelga();
         V3Huelga NNHuelga = new V3Huelga();
         QNuevos Q = new QNuevos();
@@ -29319,6 +29530,82 @@ if (ArrayResult.size() > 0) {
         celda0.setCellValue(texto0);
         row0.setHeight((short) 600);
 
+         ArrayResult = Huelga.Huelga_ValFechas(con);
+        if (ArrayResult.size() > 0) {
+            System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+            HSSFRow fila00 = hojaresumenval.createRow(2);
+            HSSFCell celda00 = fila00.createCell((short) 1);
+            celda00.setCellStyle(PAmarillo);
+
+            // ENCABEZADOS
+            HSSFRow filaEncabezado = hoja10.createRow(conEnc);
+            filaEncabezado.setHeight((short) 600);
+
+            HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+            celda1.setCellStyle(estiloCelda1);
+            celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+            HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+            celda2.setCellStyle(estiloCelda1);
+            celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+            HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+            celda5.setCellStyle(estiloCelda1);
+            celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+            
+            HSSFCell celda5A = filaEncabezado.createCell((short) 3);
+            celda5A.setCellStyle(estiloCelda1);
+            celda5A.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5A.setCellValue(new HSSFRichTextString("Total de casos"));
+
+            // CREAR UNA FILA POR CADA REGISTRO SIN AGRUPAR EXPEDIENTES
+            int filaActual = conEnc + 1;
+
+            for (int i = 0; i < ArrayResult.size(); i++) {
+
+                String[] parts = (String[]) ArrayResult.get(i);
+
+                String claveOrgano = parts[0];
+                String claveExpediente = parts[1];
+                String observacion = parts[2];
+
+                // CREAR FILA DE DATOS
+                HSSFRow filaDatos = hoja10.createRow(filaActual);
+                filaDatos.setHeight((short) 300);
+
+                // CLAVE DEL ORGANO
+                HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                celdaOrgano.setCellStyle(estiloCeldabordes0);
+                celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                // CLAVE DEL EXPEDIENTE
+                HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                celdaExpediente.setCellStyle(estiloCeldabordes0);
+                celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaExpediente.setCellValue(new HSSFRichTextString(claveExpediente));
+
+                // OBSERVACIONES
+                HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                celdaObs.setCellStyle(estiloCeldabordes0);
+                celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaObs.setCellValue(new HSSFRichTextString(observacion));
+
+                filaActual++;
+            }
+
+            // ACTUALIZAR CONTADORES
+            coni = ArrayResult.size();
+            System.out.println("contador i: " + coni);
+            conEnc = conEnc + coni + 1;
+            conDat = conDat + coni + 1;
+            coni = 1;
+            System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+        }  
+        
         ArrayResult = Huelga.FECHA_APERTURA_NI(con);
         if (ArrayResult.size() > 0) {
             System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
@@ -34899,7 +35186,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(65);
     }
 
-    public void Despliega_Part_Act_Huelga(HSSFWorkbook libro, HSSFSheet hoja11, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_Act_Huelga(HSSFWorkbook libro, HSSFSheet hoja11, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_act_huelga Part_huelgaNE = new V3QPart_act_huelga();
         V3Part_Act_huelga NNV3Part_Act_huelga = new V3Part_Act_huelga();
         Border border = BorderFactory.createTitledBorder("Cargando...Par Act Huelga");
@@ -35477,7 +35764,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(65);
     }
 
-    public void Despliega_Part_dem_Huelga(HSSFWorkbook libro, HSSFSheet hoja12, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_dem_Huelga(HSSFWorkbook libro, HSSFSheet hoja12, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_dem_huelga Part_huelgaNE = new V3QPart_dem_huelga();
         V3Part_Dem_huelga NNV3Part_Dem_huelga = new V3Part_Dem_huelga();
         Border border = BorderFactory.createTitledBorder("Cargando...Par Dem Huelga");
@@ -35962,7 +36249,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(70);
     }
 
-    public void Despliega_Colect_EconomNE(HSSFWorkbook libro, HSSFSheet hoja13, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
+  public void Despliega_Colect_EconomNE(HSSFWorkbook libro, HSSFSheet hoja13, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
 
         V3QColec_Econom Economico = new V3QColec_Econom();
         V3Colect_Econom Colect = new V3Colect_Econom();
@@ -35980,7 +36267,83 @@ if (ArrayResult.size() > 0) {
         hoja13.addMergedRegion(new Region(0, (short) 0, 0, (short) 4));
         celda0.setCellValue(texto0);
         row0.setHeight((short) 600);
+       
+        ArrayResult = Economico.Colec_Econom_ValFechas(con);
+               if (ArrayResult.size() > 0) {
+                   System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+                   HSSFRow fila00 = hojaresumenval.createRow(2);
+                   HSSFCell celda00 = fila00.createCell((short) 1);
+                   celda00.setCellStyle(PAmarillo);
 
+                   // ENCABEZADOS
+                   HSSFRow filaEncabezado = hoja13.createRow(conEnc);
+                   filaEncabezado.setHeight((short) 600);
+
+                   HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+                   celda1.setCellStyle(estiloCelda1);
+                   celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+                   celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+                   HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+                   celda2.setCellStyle(estiloCelda1);
+                   celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+                   celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+                   HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+                   celda5.setCellStyle(estiloCelda1);
+                   celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+                   celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+                   
+            HSSFCell celda5A = filaEncabezado.createCell((short) 3);
+            celda5A.setCellStyle(estiloCelda1);
+            celda5A.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5A.setCellValue(new HSSFRichTextString("Total de casos"));
+
+                   // CREAR UNA FILA POR CADA REGISTRO SIN AGRUPAR EXPEDIENTES
+                   int filaActual = conEnc + 1;
+
+                   for (int i = 0; i < ArrayResult.size(); i++) {
+
+                       String[] parts = (String[]) ArrayResult.get(i);
+
+                       String claveOrgano = parts[0];
+                       String claveExpediente = parts[1];
+                       String observacion = parts[2];
+
+                       // CREAR FILA DE DATOS
+                       HSSFRow filaDatos = hoja13.createRow(filaActual);
+                       filaDatos.setHeight((short) 300);
+
+                       // CLAVE DEL ORGANO
+                       HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                       celdaOrgano.setCellStyle(estiloCeldabordes0);
+                       celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                       celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                       // CLAVE DEL EXPEDIENTE
+                       HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                       celdaExpediente.setCellStyle(estiloCeldabordes0);
+                       celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                       celdaExpediente.setCellValue(new HSSFRichTextString(claveExpediente));
+
+                       // OBSERVACIONES
+                       HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                       celdaObs.setCellStyle(estiloCeldabordes0);
+                       celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                       celdaObs.setCellValue(new HSSFRichTextString(observacion));
+
+                       filaActual++;
+                   }
+
+                   // ACTUALIZAR CONTADORES
+                   coni = ArrayResult.size();
+                   System.out.println("contador i: " + coni);
+                   conEnc = conEnc + coni + 1;
+                   conDat = conDat + coni + 1;
+                   coni = 1;
+                   System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+               }  
+               
         ArrayResult = Economico.FECHA_APERTURA_NI(con);
         if (ArrayResult.size() > 0) {
             System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
@@ -39932,7 +40295,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(75);
     }
 
-    public void Despliega_Part_Act_Nat_econo(HSSFWorkbook libro, HSSFSheet hoja14, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_Act_Nat_econo(HSSFWorkbook libro, HSSFSheet hoja14, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_act_nat_eco Part_nat_ecoNE = new V3QPart_act_nat_eco();
         Border border = BorderFactory.createTitledBorder("Cargando...Part Act Colectivo Economico");
         progressBar.setBorder(border);
@@ -40230,7 +40593,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(80);
     }
 
-    public void Despliega_Part_Dem_Nat_econo(HSSFWorkbook libro, HSSFSheet hoja15, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
+  public void Despliega_Part_Dem_Nat_econo(HSSFWorkbook libro, HSSFSheet hoja15, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle estiloCelda2, JProgressBar progressBar, Connection con) {
         V3QPart_dem_nat_eco Part_nat_ecoNE = new V3QPart_dem_nat_eco();
         Border border = BorderFactory.createTitledBorder("Cargando...Part Dem Colectivo Economico");
         progressBar.setBorder(border);
@@ -40528,7 +40891,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(85);
     }
 
-    public void Despliega_ParaprocesalNE(HSSFWorkbook libro, HSSFSheet hoja16, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
+  public void Despliega_ParaprocesalNE(HSSFWorkbook libro, HSSFSheet hoja16, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
 
         V3QParaprocesal Paraprocesal = new V3QParaprocesal();
         V3Paraprocesal NNParaprocesal = new V3Paraprocesal();
@@ -40546,7 +40909,83 @@ if (ArrayResult.size() > 0) {
         hoja16.addMergedRegion(new Region(0, (short) 0, 0, (short) 4));
         celda0.setCellValue(texto0);
         row0.setHeight((short) 600);
+          
+        ArrayResult = Paraprocesal.Paraprocesal_ValFechas(con);
+               if (ArrayResult.size() > 0) {
+                   System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+                   HSSFRow fila00 = hojaresumenval.createRow(2);
+                   HSSFCell celda00 = fila00.createCell((short) 1);
+                   celda00.setCellStyle(PAmarillo);
 
+                   // ENCABEZADOS
+                   HSSFRow filaEncabezado = hoja16.createRow(conEnc);
+                   filaEncabezado.setHeight((short) 600);
+
+                   HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+                   celda1.setCellStyle(estiloCelda1);
+                   celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+                   celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+                   HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+                   celda2.setCellStyle(estiloCelda1);
+                   celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+                   celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+                   HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+                   celda5.setCellStyle(estiloCelda1);
+                   celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+                   celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+                   
+            HSSFCell celda5A = filaEncabezado.createCell((short) 3);
+            celda5A.setCellStyle(estiloCelda1);
+            celda5A.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5A.setCellValue(new HSSFRichTextString("Total de casos"));
+
+                   // CREAR UNA FILA POR CADA REGISTRO SIN AGRUPAR EXPEDIENTES
+                   int filaActual = conEnc + 1;
+
+                   for (int i = 0; i < ArrayResult.size(); i++) {
+
+                       String[] parts = (String[]) ArrayResult.get(i);
+
+                       String claveOrgano = parts[0];
+                       String claveExpediente = parts[1];
+                       String observacion = parts[2];
+
+                       // CREAR FILA DE DATOS
+                       HSSFRow filaDatos = hoja16.createRow(filaActual);
+                       filaDatos.setHeight((short) 300);
+
+                       // CLAVE DEL ORGANO
+                       HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                       celdaOrgano.setCellStyle(estiloCeldabordes0);
+                       celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                       celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                       // CLAVE DEL EXPEDIENTE
+                       HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                       celdaExpediente.setCellStyle(estiloCeldabordes0);
+                       celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                       celdaExpediente.setCellValue(new HSSFRichTextString(claveExpediente));
+
+                       // OBSERVACIONES
+                       HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                       celdaObs.setCellStyle(estiloCeldabordes0);
+                       celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                       celdaObs.setCellValue(new HSSFRichTextString(observacion));
+
+                       filaActual++;
+                   }
+
+                   // ACTUALIZAR CONTADORES
+                   coni = ArrayResult.size();
+                   System.out.println("contador i: " + coni);
+                   conEnc = conEnc + coni + 1;
+                   conDat = conDat + coni + 1;
+                   coni = 1;
+                   System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+               }  
+        
         ArrayResult = Paraprocesal.FECHA_APERTURA_NI(con);
         if (ArrayResult.size() > 0) {
             System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
@@ -42350,7 +42789,7 @@ if (ArrayResult.size() > 0) {
         progressBar.setValue(90);
     }
 
-    public void Despliega_Ejecucion(HSSFWorkbook libro, HSSFSheet hoja17, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
+  public void Despliega_Ejecucion(HSSFWorkbook libro, HSSFSheet hoja17, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
         V3QEjecucion Ejecucion = new V3QEjecucion();
         V3Ejecucion NNEjecucion = new V3Ejecucion();
         QNuevos Q = new QNuevos();
@@ -42368,6 +42807,82 @@ if (ArrayResult.size() > 0) {
         celda0.setCellValue(texto0);
         row0.setHeight((short) 600);
 
+         ArrayResult = Ejecucion.Ejecucion_ValFechas(con);
+               if (ArrayResult.size() > 0) {
+                   System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+                   HSSFRow fila00 = hojaresumenval.createRow(2);
+                   HSSFCell celda00 = fila00.createCell((short) 1);
+                   celda00.setCellStyle(PAmarillo);
+
+                   // ENCABEZADOS
+                   HSSFRow filaEncabezado = hoja17.createRow(conEnc);
+                   filaEncabezado.setHeight((short) 600);
+
+                   HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+                   celda1.setCellStyle(estiloCelda1);
+                   celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+                   celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+                   HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+                   celda2.setCellStyle(estiloCelda1);
+                   celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+                   celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+                   HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+                   celda5.setCellStyle(estiloCelda1);
+                   celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+                   celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+                   
+            HSSFCell celda5A = filaEncabezado.createCell((short) 3);
+            celda5A.setCellStyle(estiloCelda1);
+            celda5A.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5A.setCellValue(new HSSFRichTextString("Total de casos"));
+
+                   // CREAR UNA FILA POR CADA REGISTRO SIN AGRUPAR EXPEDIENTES
+                   int filaActual = conEnc + 1;
+
+                   for (int i = 0; i < ArrayResult.size(); i++) {
+
+                       String[] parts = (String[]) ArrayResult.get(i);
+
+                       String claveOrgano = parts[0];
+                       String claveExpediente = parts[1];
+                       String observacion = parts[2];
+
+                       // CREAR FILA DE DATOS
+                       HSSFRow filaDatos = hoja17.createRow(filaActual);
+                       filaDatos.setHeight((short) 300);
+
+                       // CLAVE DEL ORGANO
+                       HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                       celdaOrgano.setCellStyle(estiloCeldabordes0);
+                       celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                       celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                       // CLAVE DEL EXPEDIENTE
+                       HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                       celdaExpediente.setCellStyle(estiloCeldabordes0);
+                       celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                       celdaExpediente.setCellValue(new HSSFRichTextString(claveExpediente));
+
+                       // OBSERVACIONES
+                       HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                       celdaObs.setCellStyle(estiloCeldabordes0);
+                       celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                       celdaObs.setCellValue(new HSSFRichTextString(observacion));
+
+                       filaActual++;
+                   }
+
+                   // ACTUALIZAR CONTADORES
+                   coni = ArrayResult.size();
+                   System.out.println("contador i: " + coni);
+                   conEnc = conEnc + coni + 1;
+                   conDat = conDat + coni + 1;
+                   coni = 1;
+                   System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+               } 
+               
         ArrayResult = Ejecucion.FECHA_APERTURA_NI(con);
         if (ArrayResult.size() > 0) {
             System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
@@ -43582,7 +44097,7 @@ if (ArrayResult.size() > 0) {
             System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
         }
 
-        ArrayResult = NNEjecucion.FaseConclucion(con);
+        ArrayResult = NNEjecucion.FaseConclusion(con);
         if (ArrayResult.size() > 0) {
             System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
             HSSFRow fila00 = hojaresumenval.createRow(2);
@@ -43678,6 +44193,192 @@ if (ArrayResult.size() > 0) {
             System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
         }
         progressBar.setValue(100);
+    }
+
+  public void Despliega_Pref_credito(HSSFWorkbook libro, HSSFSheet hoja18, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
+        V3QPref_credito Pref_credito = new V3QPref_credito(); 
+        Border border = BorderFactory.createTitledBorder("Cargando...Pref_credito");
+        progressBar.setBorder(border);
+        int conEnc = 1, conDat = 2, coni = 1;
+        //fecha de admision de la demanda
+        HSSFRow row0 = hoja18.createRow((short) 0);//Fila
+        HSSFCell celda0 = row0.createCell((short) 0);//Coumna
+        celda0.setCellStyle(estiloCelda0);
+        celda0.setCellType(HSSFCell.CELL_TYPE_STRING);
+        String titulo0 = " PROCEDIMIENTO PREF_CREDITO ";
+        HSSFRichTextString texto0 = new HSSFRichTextString((titulo0));
+        hoja18.addMergedRegion(new Region(0, (short) 0, 0, (short) 4));
+        celda0.setCellValue(texto0);
+        row0.setHeight((short) 600);
+
+         ArrayResult = Pref_credito.Pref_credito_ValFechas(con);
+        if (ArrayResult.size() > 0) {
+            System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+            HSSFRow fila00 = hojaresumenval.createRow(2);
+            HSSFCell celda00 = fila00.createCell((short) 1);
+            celda00.setCellStyle(PAmarillo);
+
+            // ENCABEZADOS
+            HSSFRow filaEncabezado = hoja18.createRow(conEnc);
+            filaEncabezado.setHeight((short) 600);
+
+            HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+            celda1.setCellStyle(estiloCelda1);
+            celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+            HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+            celda2.setCellStyle(estiloCelda1);
+            celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+            HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+            celda5.setCellStyle(estiloCelda1);
+            celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+            
+                        HSSFCell celda5A = filaEncabezado.createCell((short) 3);
+            celda5A.setCellStyle(estiloCelda1);
+            celda5A.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5A.setCellValue(new HSSFRichTextString("Total de casos"));
+
+            // CREAR UNA FILA POR CADA REGISTRO SIN AGRUPAR EXPEDIENTES
+            int filaActual = conEnc + 1;
+
+            for (int i = 0; i < ArrayResult.size(); i++) {
+
+                String[] parts = (String[]) ArrayResult.get(i);
+
+                String claveOrgano = parts[0];
+                String claveExpediente = parts[1];
+                String observacion = parts[2];
+
+                // CREAR FILA DE DATOS
+                HSSFRow filaDatos = hoja18.createRow(filaActual);
+                filaDatos.setHeight((short) 300);
+
+                // CLAVE DEL ORGANO
+                HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                celdaOrgano.setCellStyle(estiloCeldabordes0);
+                celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                // CLAVE DEL EXPEDIENTE
+                HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                celdaExpediente.setCellStyle(estiloCeldabordes0);
+                celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaExpediente.setCellValue(new HSSFRichTextString(claveExpediente));
+
+                // OBSERVACIONES
+                HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                celdaObs.setCellStyle(estiloCeldabordes0);
+                celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaObs.setCellValue(new HSSFRichTextString(observacion));
+
+                filaActual++;
+            }
+
+            // ACTUALIZAR CONTADORES
+            coni = ArrayResult.size();
+            System.out.println("contador i: " + coni);
+            conEnc = conEnc + coni + 1;
+            conDat = conDat + coni + 1;
+            coni = 1;
+            System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+        }  
+    }
+  
+   public void Despliega_Tercerias(HSSFWorkbook libro, HSSFSheet hoja19, HSSFSheet hojaresumenval, HSSFCellStyle estiloCelda0, HSSFCellStyle estiloCelda1, HSSFCellStyle estiloCeldabordes0, HSSFCellStyle PAmarillo, JProgressBar progressBar, Connection con) {
+        V3QTercerias Tercerias = new V3QTercerias(); 
+        Border border = BorderFactory.createTitledBorder("Cargando...Tercerias");
+        progressBar.setBorder(border);
+        int conEnc = 1, conDat = 2, coni = 1;
+        //fecha de admision de la demanda
+        HSSFRow row0 = hoja19.createRow((short) 0);//Fila
+        HSSFCell celda0 = row0.createCell((short) 0);//Coumna
+        celda0.setCellStyle(estiloCelda0);
+        celda0.setCellType(HSSFCell.CELL_TYPE_STRING);
+        String titulo0 = " PROCEDIMIENTO TERCERIAS ";
+        HSSFRichTextString texto0 = new HSSFRichTextString((titulo0));
+        hoja19.addMergedRegion(new Region(0, (short) 0, 0, (short) 4));
+        celda0.setCellValue(texto0);
+        row0.setHeight((short) 600);
+
+       ArrayResult = Tercerias.tercerias_ValFechas(con);
+        if (ArrayResult.size() > 0) {
+            System.out.println("contador Encabezado: " + conEnc + " Contador Datos: " + conDat);
+            HSSFRow fila00 = hojaresumenval.createRow(2);
+            HSSFCell celda00 = fila00.createCell((short) 1);
+            celda00.setCellStyle(PAmarillo);
+
+            // ENCABEZADOS
+            HSSFRow filaEncabezado = hoja19.createRow(conEnc);
+            filaEncabezado.setHeight((short) 600);
+
+            HSSFCell celda1 = filaEncabezado.createCell((short) 0);
+            celda1.setCellStyle(estiloCelda1);
+            celda1.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda1.setCellValue(new HSSFRichTextString("CLAVE DEL ORGANO"));
+
+            HSSFCell celda2 = filaEncabezado.createCell((short) 1);
+            celda2.setCellStyle(estiloCelda1);
+            celda2.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda2.setCellValue(new HSSFRichTextString("CLAVE DEL EXPEDIENTE"));
+
+            HSSFCell celda5 = filaEncabezado.createCell((short) 2);
+            celda5.setCellStyle(estiloCelda1);
+            celda5.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5.setCellValue(new HSSFRichTextString("OBSERVACIONES"));
+            
+          HSSFCell celda5A = filaEncabezado.createCell((short) 3);
+            celda5A.setCellStyle(estiloCelda1);
+            celda5A.setCellType(HSSFCell.CELL_TYPE_STRING);
+            celda5A.setCellValue(new HSSFRichTextString("Total de casos"));
+
+            // CREAR UNA FILA POR CADA REGISTRO SIN AGRUPAR EXPEDIENTES
+            int filaActual = conEnc + 1;
+
+            for (int i = 0; i < ArrayResult.size(); i++) {
+
+                String[] parts = (String[]) ArrayResult.get(i);
+
+                String claveOrgano = parts[0];
+                String claveExpediente = parts[1];
+                String observacion = parts[2];
+
+                // CREAR FILA DE DATOS
+                HSSFRow filaDatos = hoja19.createRow(filaActual);
+                filaDatos.setHeight((short) 300);
+
+                // CLAVE DEL ORGANO
+                HSSFCell celdaOrgano = filaDatos.createCell((short) 0);
+                celdaOrgano.setCellStyle(estiloCeldabordes0);
+                celdaOrgano.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaOrgano.setCellValue(new HSSFRichTextString(claveOrgano));
+
+                // CLAVE DEL EXPEDIENTE
+                HSSFCell celdaExpediente = filaDatos.createCell((short) 1);
+                celdaExpediente.setCellStyle(estiloCeldabordes0);
+                celdaExpediente.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaExpediente.setCellValue(new HSSFRichTextString(claveExpediente));
+
+                // OBSERVACIONES
+                HSSFCell celdaObs = filaDatos.createCell((short) 2);
+                celdaObs.setCellStyle(estiloCeldabordes0);
+                celdaObs.setCellType(HSSFCell.CELL_TYPE_STRING);
+                celdaObs.setCellValue(new HSSFRichTextString(observacion));
+
+                filaActual++;
+            }
+
+            // ACTUALIZAR CONTADORES
+            coni = ArrayResult.size();
+            System.out.println("contador i: " + coni);
+            conEnc = conEnc + coni + 1;
+            conDat = conDat + coni + 1;
+            coni = 1;
+            System.out.println("contador i: " + conEnc + " " + conDat + " " + ArrayResult.size());
+        }  
     }
 
      public static void SaveFileTo(HSSFWorkbook libro,JProgressBar progressBar,JFrame frame) throws FileNotFoundException, IOException {

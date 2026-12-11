@@ -58,7 +58,7 @@ public class V3Ejecucion {
     }
 
     // Si ESTATUS_EXPE = 2, no debe traer FECHA_CONCLUSION o FASE_CONCLUSION (sin filtros)
-    public ArrayList FaseConclucion(Connection con) {
+    public ArrayList FaseConclusion(Connection con) {
         Array = new ArrayList();
 
         sql = "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, ESTATUS_EXPE "

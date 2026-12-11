@@ -16,6 +16,77 @@ public class V3QParaprocesal {
     private String sql;
     private ArrayList<String[]> Array;
     
+       public ArrayList<String[]> Paraprocesal_ValFechas(Connection con) {
+        Array = new ArrayList<>();
+        sql = "WITH DATOS AS (\n" +
+"    SELECT\n" +
+"        CLAVE_ORGANO,\n" +
+"        EXPEDIENTE_CLAVE,\n" + 
+"        CAST(FECHA_PRESENTA_SOLI AS DATE) AS FECHA_PRESENTA_SOLI,\n" +
+"        CAST(FECHA_APERTURA_EXPEDIENTE AS DATE) AS FECHA_APERTURA_EXPEDIENTE,\n" +
+"        CAST(FECHA_ADMISION_SOLI AS DATE) AS FECHA_ADMISION_SOLI,\n" +
+"        CAST(FECHA_CONCLUSION_EXPE AS DATE) AS FECHA_CONCLUSION_EXPE\n" +
+"    FROM V3_TR_PARAPROCESALJL ),\n" +
+"FECHAS AS (\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, \n" +
+"           'FECHA_PRESENTA_SOLI (FECHA PRESENTACION DE LA SOLICITUD)' AS CAMPO, 1 AS ORDEN, FECHA_PRESENTA_SOLI AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_PRESENTA_SOLI IS NOT NULL\n" +
+"      AND FECHA_PRESENTA_SOLI <> DATE '1899-09-09'\n" +
+"    UNION ALL\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, \n" +
+"           'FECHA_APERTURA_EXPEDIENTE (FECHA APERTURA DEL EXPEDIENTE)' AS CAMPO, 2 AS ORDEN, FECHA_APERTURA_EXPEDIENTE AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_APERTURA_EXPEDIENTE IS NOT NULL\n" +
+"      AND FECHA_APERTURA_EXPEDIENTE <> DATE '1899-09-09'\n" +
+"    UNION ALL\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, \n" +
+"           'FECHA_ADMISION_SOLI (FECHA DE ADMISION DE LA SOLICITUD)' AS CAMPO, 3 AS ORDEN, FECHA_ADMISION_SOLI AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_ADMISION_SOLI IS NOT NULL\n" +
+"      AND FECHA_ADMISION_SOLI <> DATE '1899-09-09'\n" +
+"    UNION ALL\n" +
+"    SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE,  \n" +
+"           'FECHA_CONCLUSION_EXPE (FECHA DE CONCLUSION DEL EXPEDIENTE)' AS CAMPO, 4 AS ORDEN, FECHA_CONCLUSION_EXPE AS FECHA\n" +
+"    FROM DATOS\n" +
+"    WHERE FECHA_CONCLUSION_EXPE IS NOT NULL\n" +
+"      AND FECHA_CONCLUSION_EXPE <> DATE '1899-09-09'\n" +
+")\n" +
+"SELECT\n" +
+"    A.CLAVE_ORGANO,\n" +
+"    A.EXPEDIENTE_CLAVE,\n" +
+"    'V3_TR_PARAPROCESALJL' AS TABLA,\n" +
+"    A.CAMPO AS CAMPO_ANTERIOR,\n" +
+"    B.CAMPO AS CAMPO_POSTERIOR,\n" +
+"    FORMATDATETIME(A.FECHA, 'dd/MM/yyyy') AS FECHA_ANTERIOR,\n" +
+"    FORMATDATETIME(B.FECHA, 'dd/MM/yyyy') AS FECHA_POSTERIOR,\n" +
+"    DATEDIFF('DAY', B.FECHA, A.FECHA) AS DIFERENCIA_DIAS,\n" +
+"    A.CAMPO || ' no puede ser mayor a ' || B.CAMPO AS DETALLE\n" +
+"FROM FECHAS A\n" +
+"INNER JOIN FECHAS B\n" +
+"    ON \n" +
+"    A.CLAVE_ORGANO = B.CLAVE_ORGANO\n" +
+"   AND A.EXPEDIENTE_CLAVE = B.EXPEDIENTE_CLAVE\n" +
+"   AND A.ORDEN < B.ORDEN\n" +
+"WHERE A.FECHA > B.FECHA\n" +
+"ORDER BY A.CLAVE_ORGANO, A.EXPEDIENTE_CLAVE, A.ORDEN, B.ORDEN";
+        try (
+             PreparedStatement ps = con.prepareStatement(sql);
+             ResultSet rs = ps.executeQuery()) {
+            while (rs.next()) {
+                Array.add(new String[]{
+                    rs.getString("CLAVE_ORGANO"),
+                    rs.getString("EXPEDIENTE_CLAVE"),
+                    rs.getString("DETALLE")
+                });
+            }
+
+        } catch (SQLException ex) {
+            LOG.log(Level.SEVERE, "Error en credito_ValFechas", ex);
+        }
+
+        return Array;
+    }
     
      public ArrayList<String[]> ParaprocesalFechaAperturaMenor2020(Connection con) {
         Array = new ArrayList<>();

@@ -16,6 +16,7 @@ public class V3QPart_act_huelga {
     private String sql;
     private ArrayList<String[]> Array;
 
+     
     // =========================================================
     // 1) Expediente NO desglosado (actor/demandado) (sin filtros)
     //    - INCOMPETENCIA = 2
@@ -25,9 +26,7 @@ public class V3QPart_act_huelga {
     // =========================================================
     public ArrayList<String[]> ExpeNDesglose(Connection con) {
         Array = new ArrayList<>();
-
-        sql =
-            "SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, " +
+        sql ="SELECT CLAVE_ORGANO, EXPEDIENTE_CLAVE, " +
             "       CASE WHEN INCOMPETENCIA = 2 THEN 'NO' ELSE NULL END AS INCOMPETENCIA, " +
             "       CANTIDAD_ACTORES, CANTIDAD_DEMANDADOS " +
             "FROM V3_TR_HUELGAJL h " +
